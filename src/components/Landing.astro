@@ -1,0 +1,199 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Diagram from './Diagram.astro';
+import { copy, links, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const path = lang === 'sr' ? '/' : '/en/';
+---
+
+<Base lang={t.htmlLang} title={t.title} description={t.description} path={path}>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href={path}>
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <span>RealMesh</span>
+      </a>
+      <nav aria-label="RealMesh">
+        <a href="#how">{t.nav.how}</a>
+        <a href="#features">{t.nav.features}</a>
+        <a href="#device">{t.nav.device}</a>
+        <a href="#start">{t.nav.start}</a>
+        <a href="#status">{t.nav.status}</a>
+      </nav>
+      <a class="lang" href={t.nav.otherHref} hreflang={lang === 'sr' ? 'en' : 'sr'}>{t.nav.other}</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">{t.hero.eyebrow}</p>
+          <h1>{t.hero.title}</h1>
+          <p class="lead">{t.hero.lead}</p>
+          <div class="cta">
+            <a class="btn primary" href={links.flasher}>{t.hero.ctaFlash}</a>
+            <a class="btn" href={links.org}>{t.hero.ctaGithub}</a>
+          </div>
+          <p class="note"><span class="dot" aria-hidden="true"></span>{t.hero.note}</p>
+        </div>
+        <div class="device-art" aria-hidden="true">
+          <div class="board">
+            <div class="antenna"></div>
+            <div class="eink">
+              <div class="eink-row strong">ana@beograd</div>
+              <div class="eink-row">svet · 7</div>
+              <div class="eink-sep"></div>
+              <div class="eink-row">marko@zemun</div>
+              <div class="eink-row small">Stižem za 10 min</div>
+              <div class="eink-row">petar@novisad</div>
+              <div class="eink-row small">OK, vidimo se</div>
+            </div>
+            <div class="usr">USR</div>
+          </div>
+          <div class="waves"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="wrap">
+        <h2>{t.why.title}</h2>
+        <div class="three">
+          {t.why.items.map((i) => (
+            <article class="panel">
+              <h3>{i.title}</h3>
+              <p>{i.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>{t.how.title}</h2>
+        <p class="section-lead">{t.how.lead}</p>
+        <Diagram labels={t.how.diagram} />
+        <div class="two">
+          <article class="panel">
+            <h3><span class="shape circle" aria-hidden="true"></span>{t.how.client.title}</h3>
+            <p>{t.how.client.text}</p>
+          </article>
+          <article class="panel">
+            <h3><span class="shape square" aria-hidden="true"></span>{t.how.backbone.title}</h3>
+            <p>{t.how.backbone.text}</p>
+          </article>
+        </div>
+        <ul class="ticks">
+          {t.how.points.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="wrap">
+        <h2>{t.features.title}</h2>
+        <p class="section-lead">{t.features.lead}</p>
+        <div class="grid">
+          {t.features.items.map((f) => (
+            <article class="feature">
+              <Icon name={f.icon} />
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="device">
+      <div class="wrap two device">
+        <div>
+          <h2>{t.device.title}</h2>
+          <p class="section-lead">{t.device.lead}</p>
+          <dl class="specs">
+            {t.device.specs.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3>{t.device.screensTitle}</h3>
+          <ul class="ticks">
+            {t.device.screens.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="panel app">
+          <h2>{t.app.title}</h2>
+          <p>{t.app.text}</p>
+          <ul class="ticks">
+            {t.app.points.map((p) => <li>{p}</li>)}
+          </ul>
+          <a class="btn" href={links.app}>{t.app.cta}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="alt">
+      <div class="wrap">
+        <h2>{t.start.title}</h2>
+        <ol class="steps">
+          {t.start.steps.map((s, i) => (
+            <li>
+              <span class="num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="cta center">
+          <a class="btn primary" href={links.flasher}>{t.hero.ctaFlash}</a>
+        </div>
+        <p class="hint center">{t.start.browserNote}</p>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="wrap two">
+        <div>
+          <h2>{t.status.title}</h2>
+          <p>{t.status.text}</p>
+          <ul class="ticks">
+            {t.status.items.map((s) => <li>{s}</li>)}
+          </ul>
+          <a class="btn" href={links.issues}>{t.status.cta}</a>
+        </div>
+        <div>
+          <h2>{t.docs.title}</h2>
+          <ul class="docs">
+            {t.docs.items.map((d) => (
+              <li>
+                <a href={d.href}><code>{d.label}</code></a>
+                <span>{d.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap bar">
+      <span>{t.footer.made}</span>
+      <span>{t.footer.license}</span>
+      <span class="foot-links">
+        <a href={links.firmware}>Firmware</a>
+        <a href={links.app}>App</a>
+      </span>
+    </div>
+  </footer>
+</Base>

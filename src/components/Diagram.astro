@@ -1,0 +1,76 @@
+---
+// Two subdomains joined by backbone nodes, with one message path animated.
+interface Props {
+  labels: { client: string; backbone: string; local: string; trunk: string; caption: string };
+}
+const { labels } = Astro.props;
+
+const clients = [
+  { id: 'marko', x: 92, y: 104 },
+  { id: 'ana', x: 104, y: 214 },
+  { id: 'jovan', x: 196, y: 246 },
+  { id: 'petar', x: 628, y: 104 },
+  { id: 'milica', x: 616, y: 214 },
+  { id: 'stefan', x: 524, y: 246 },
+];
+const backbones = [
+  { id: 'krov', x: 252, y: 140 },
+  { id: 'toranj', x: 468, y: 140 },
+];
+const local: [number, number, number, number][] = [
+  [92, 104, 252, 140],
+  [104, 214, 252, 140],
+  [196, 246, 252, 140],
+  [92, 104, 104, 214],
+  [104, 214, 196, 246],
+  [468, 140, 628, 104],
+  [468, 140, 616, 214],
+  [468, 140, 524, 246],
+  [616, 214, 628, 104],
+];
+const route = 'M92 104 L252 140 L468 140 L628 104';
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 720 330" role="img" aria-label={labels.caption}>
+    <g class="area">
+      <ellipse cx="168" cy="172" rx="142" ry="120"></ellipse>
+      <ellipse cx="552" cy="172" rx="142" ry="120"></ellipse>
+      <text x="168" y="40" text-anchor="middle">@zemun</text>
+      <text x="552" y="40" text-anchor="middle">@novisad</text>
+    </g>
+    <g class="local">
+      {local.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2}></line>)}
+    </g>
+    <line class="trunk" x1="252" y1="140" x2="468" y2="140"></line>
+    <path class="route" d={route}></path>
+    <circle class="pulse" r="6">
+      <animateMotion dur="4s" repeatCount="indefinite" path={route} keyPoints="0;1" keyTimes="0;1" calcMode="linear"></animateMotion>
+    </circle>
+    <g class="nodes">
+      {clients.map((n) => (
+        <g>
+          <circle cx={n.x} cy={n.y} r="11" class="client"></circle>
+          <text x={n.x} y={n.y + 28} text-anchor="middle">{n.id}</text>
+        </g>
+      ))}
+      {backbones.map((n) => (
+        <g>
+          <rect x={n.x - 13} y={n.y - 13} width="26" height="26" rx="5" class="backbone"></rect>
+          <text x={n.x} y={n.y + 32} text-anchor="middle">{n.id}</text>
+        </g>
+      ))}
+    </g>
+    <g class="legend" transform="translate(130 312)">
+      <circle cx="0" cy="-4" r="6" class="client"></circle>
+      <text x="12" y="0">{labels.client}</text>
+      <rect x="100" y="-11" width="14" height="14" rx="3" class="backbone"></rect>
+      <text x="122" y="0">{labels.backbone}</text>
+      <line class="local-l" x1="230" y1="-4" x2="262" y2="-4"></line>
+      <text x="270" y="0">{labels.local}</text>
+      <line class="trunk-l" x1="380" y1="-4" x2="412" y2="-4"></line>
+      <text x="420" y="0">{labels.trunk}</text>
+    </g>
+  </svg>
+  <figcaption>{labels.caption}</figcaption>
+</figure>
